@@ -9,6 +9,11 @@ weight=30
 _Here we provide a repository of the latest and greatest blog posts and articles all about Internal Developer Platforms (IDP). Wrote an amazing piece and like to have it included? [Submit a pull request!]({{< relref "/#how-to-contribute-to-internal-developer-platform" >}})_
 
 ## 2026
+- [Why platform teams are building Agentic Engineering Platforms (AEPs) now](https://platformengineering.org/blog/why-platform-teams-are-building-agentic-engineering-platforms-now) *Sam Barlien, Head of Ecosystem @ Platform Engineering*
+- [5 FinOps platform engineering predictions for 2027–2030](https://weaveintelligence.io/blog/5-finops-platform-engineering-predictions-2027-2030) *Florian Lipp, Senior Analyst @ Weave Intelligence*
+- [Introducing Agent Substrate: Running millions of agents on Kubernetes](https://platformengineering.org/blog/introducing-agent-substrate-running-millions-of-agents-on-kubernetes) *Abdel Sghiouar, Cloud Developer Advocate @ Google Cloud*
+- [AI is just another workload, and platform teams already know how to run it](https://platformengineering.org/blog/ai-is-just-another-workload-platform-teams) *Dan Ciruli, Vice President, Cloud Native @ Nutanix*
+- [Will AI SRE agents like Ciroos Teammate replace SRE engineers?](https://platformengineering.org/blog/will-ai-sre-agents-replace-sre-engineers) *Artem Lajko, Platform Engineer @ iits-consulting*
 - [One pull request, two walls: Onboarding teams onto a shared EKS platform](https://platformengineering.org/blog/one-pull-request-two-walls-onboarding-teams-shared-eks-platform) *Vladimir Mikhalev, Docker Captain, CNCF Ambassador, IBM Champion*
 - [Agent harness design is a platform engineering job](https://weaveintelligence.io/blog/agent-harness-design-platform-engineering) *Kaspar von Grünberg, CEO @ Weave Intelligence*
 - [Why only 19% of backend developers say they use Kubernetes](https://platformengineering.org/blog/why-only-19-percent-of-backend-developers-say-they-use-kubernetes) *Tatiana Mikhaleva, Founder & Senior Developer Advocate @ DevOps.Pink*
