@@ -16,3 +16,4 @@ _Internal Developer Platforms (IDPs) are a new category of tools. This means, th
 [Google CloudSQL]({{< relref "google-cloudsql" >}}) |
 [MongoDB]({{< relref "mongodb" >}}) |
 [PostgreSQL]({{< relref "postgresql" >}}) |
+[Stackhero]({{< relref "stackhero" >}}) |
