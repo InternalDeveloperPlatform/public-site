@@ -16,5 +16,6 @@ _Internal Developer Platforms (IDPs) are a new category of tools. This means, th
 | [Elastic]({{< relref "elastic" >}})       |
 | [Grafana]({{< relref "grafana" >}})       |
 | [Instana]({{< relref "instana" >}})       |
+| [Monoscope]({{< relref "monoscope" >}}) |
 | [New Relic]({{< relref "new-relic" >}})   |
 | [Prometheus]({{< relref "prometheus" >}}) |
