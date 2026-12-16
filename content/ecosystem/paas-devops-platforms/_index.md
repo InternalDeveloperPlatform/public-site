@@ -22,6 +22,7 @@ If you don't want to build an IDP on your own, if you don't have the capacity to
 | [Easypanel]({{< relref "easypanel" >}})       |
 | [Giant Swarm]({{< relref "giantswarm" >}})    |
 | [gopaddle]({{< relref "gopaddle" >}})         |
+| [kubriX]({{< relref "kubriX" >}})             |
 | [Mia-Platform]({{< relref "mia-platform" >}}) |
 | [Nullstone]({{< relref "nullstone" >}})       |
 | [Pergola]({{< relref "pergola" >}})    |
