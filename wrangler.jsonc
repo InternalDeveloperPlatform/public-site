@@ -1,0 +1,16 @@
+// Serves the Hugo build output (public/) as static assets on Cloudflare Workers.
+// No custom domain or route here: the cutover of internaldeveloperplatform.org
+// to this Worker is done separately in the Cloudflare dashboard.
+{
+  "name": "idp-public-site",
+  "compatibility_date": "2026-12-22",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./public",
+    // Same behaviour as the nginx config: /404.html for unknown paths,
+    // /foo/ serves /foo/index.html.
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

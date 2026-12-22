@@ -3,3 +3,5 @@ config/apache/.ht*
 .hugo_build.lock
 /resources
 /public
+# Wrangler
+.wrangler
