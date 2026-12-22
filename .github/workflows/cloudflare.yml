@@ -19,6 +19,8 @@ jobs:
       HUGO_VERSION: 0.136.4
       # Deploy only once the Cloudflare secrets exist; until then this job just checks the build.
       CAN_DEPLOY: ${{ github.event_name == 'push' && secrets.CLOUDFLARE_API_TOKEN != '' }}
+      # Post deploy results to #internaldeveloperplatform_org once the webhook secret exists.
+      CAN_NOTIFY: ${{ secrets.SLACK_WEBHOOK_URL != '' }}
 
     steps:
       - name: Checkout repository and submodules
@@ -45,3 +47,26 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           wranglerVersion: "4.177.0"
           command: deploy
+
+      - name: Notify Slack
+        if: always() && env.CAN_DEPLOY == 'true' && env.CAN_NOTIFY == 'true'
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          JOB_STATUS: ${{ job.status }}
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          COMMIT_URL: ${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }}
+        run: |
+          subject="${COMMIT_MESSAGE%%$'\n'*}"
+          # For merge commits, use the PR title (third line of the message) instead.
+          if [[ "$subject" == "Merge pull request"* ]]; then
+            title="$(printf '%s\n' "$COMMIT_MESSAGE" | sed -n '3p')"
+            [ -n "$title" ] && subject="$title"
+          fi
+          short_sha="${GITHUB_SHA:0:7}"
+          if [ "$JOB_STATUS" = "success" ]; then
+            text=":white_check_mark: IDP.org deployed <${COMMIT_URL}|${short_sha}> \"${subject}\" by ${GITHUB_ACTOR} to <https://internaldeveloperplatform.org|internaldeveloperplatform.org>"
+          else
+            text=":x: IDP.org deploy failed for <${COMMIT_URL}|${short_sha}> \"${subject}\" by ${GITHUB_ACTOR}. <${RUN_URL}|See the run>"
+          fi
+          jq -n --arg text "$text" '{text: $text}' | curl -sS -f -X POST -H 'Content-Type: application/json' --data @- "$SLACK_WEBHOOK_URL"
